@@ -8,7 +8,7 @@ sudo apt-get update
 sudo apt-get install -y software-properties-common wget g++ make python-software-properties build-essential
 sudo apt-add-repository ppa:brightbox/ruby-ng
 sudo apt-get update
-sudo apt-get install ruby2.1 ruby2.1-dev git-core curl zlib1g-dev libssl-dev libreadline-dev libyaml-dev  libxml2-dev libxslt1-dev libcurl4-openssl-dev libffi-dev postgresql postgresql-server-dev-9.1 imagemagick cups-bsd libcups2-dev libxslt1-dev cups-pdf  libmagickwand-dev nginx git nodejs
+sudo apt-get install ruby2.1 ruby2.1-dev git-core curl zlib1g-dev libssl-dev libreadline-dev libyaml-dev  libxml2-dev libxslt1-dev libcurl4-openssl-dev libffi-dev postgresql postgresql-server-dev-9.1 imagemagick cups-bsd libcups2-dev libxslt1-dev cups-pdf  libmagickwand-dev nginx git nodejs redis-server
 ```
 
 ### Instalar gemas sin documentación y actualizar
@@ -68,10 +68,13 @@ wget https://raw.githubusercontent.com/Shelvak/print_hub/master/config/app_confi
 wget https://raw.githubusercontent.com/Shelvak/print_hub/master/config/secrets.example.yml -O /var/rails/print_hub/shared/config/secrets.yml
 ```
 
-### Script de inicio de servicios
+### Script de inicio de servicios [Sidekiq, Unicorn]
 ```
 sudo wget https://raw.githubusercontent.com/Shelvak/print_hub/master/config/unicorn_init.sh -O /etc/init.d/unicorn
 sudo chmod 777 /etc/init.d/unicorn
+sudo update-rc.d unicorn defaults
+sudo update-rc.d unicorn enable
+# hacer lo mismo para sidekiq
 ```
 
 
