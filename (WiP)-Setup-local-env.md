@@ -1,3 +1,7 @@
+# Install cups
+`install¹ cups cups-pdf libcups-dev`
+###### ¹ Base system install command (apt, pacman, yum...)
+
 # Add user to cups group
 `usermod -a -G lpadmin $(whoami)`
 ### restart cups
